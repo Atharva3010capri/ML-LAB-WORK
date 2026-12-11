@@ -1,0 +1,26 @@
+
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import train_test_split
+
+# Dataset
+X = [[1, 20], [2, 25], [3, 30],
+     [4, 35], [5, 40], [6, 45]]
+
+y = [0, 0, 0, 1, 1, 1]
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.33, random_state=42
+)
+
+# Gini Decision Tree
+model = DecisionTreeClassifier(
+    criterion='gini',
+    random_state=42
+)
+
+model.fit(X_train, y_train)
+
+# Prediction
+print("Predictions:", model.predict(X_test))
+print("Accuracy:", model.score(X_test, y_test))

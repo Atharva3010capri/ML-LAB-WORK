@@ -1,0 +1,29 @@
+
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.preprocessing import LabelEncoder
+
+# Dataset
+weather = ['Sunny', 'Sunny', 'Rainy', 'Rainy',
+           'Overcast', 'Overcast', 'Sunny', 'Rainy']
+
+play = ['No', 'No', 'Yes', 'Yes',
+        'Yes', 'Yes', 'No', 'Yes']
+
+# Convert text into numbers
+encoder = LabelEncoder()
+X = encoder.fit_transform(weather).reshape(-1, 1)
+
+y = LabelEncoder().fit_transform(play)
+
+# ID3-style entropy decision tree
+model = DecisionTreeClassifier(
+    criterion='entropy',
+    random_state=42
+)
+
+model.fit(X, y)
+
+# Prediction
+new_weather = encoder.transform(['Sunny']).reshape(-1, 1)
+
+print("Prediction:", model.predict(new_weather))
